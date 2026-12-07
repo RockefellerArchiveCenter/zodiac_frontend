@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.7](https://github.com/RockefellerArchiveCenter/zodiac_frontend/compare/v1.1.6...v1.1.7) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** Dependency Updates ([713eac2](https://github.com/RockefellerArchiveCenter/zodiac_frontend/commit/713eac2ce215ea191f90a910b1c1f4c835f22c62))
+* **deps:** Scheduled dependency updates ([da3913c](https://github.com/RockefellerArchiveCenter/zodiac_frontend/commit/da3913c700194c990fa06ae6439a8b407c94ab0a))
+
 ## [1.1.6](https://github.com/RockefellerArchiveCenter/zodiac_frontend/compare/v1.1.5...v1.1.6) (2026-11-02)
 
 

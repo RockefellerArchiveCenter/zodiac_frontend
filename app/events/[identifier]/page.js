@@ -3,7 +3,6 @@ import Alert from "@/components/Alert";
 import LocalStorageAlert from "@/components/LocalStorageAlert";
 import OutcomeBadge from "@/components/OutcomeBadge";
 import SummaryList from "@/components/SummaryList";
-import Link from "next/link";
 
 export const metadata = {
   title: "Event Details - Zodiac",
@@ -43,9 +42,9 @@ export default async function EventDetail({ params }) {
               {
                 label: "Package Identifier",
                 value: (
-                  <Link href={`/packages/${eventData.package_identifier}`}>
+                  <a href={`/packages/${eventData.package_identifier}`}>
                     {eventData.package_identifier}
-                  </Link>
+                  </a>
                 ),
               },
               { label: "Service", value: eventData.service },

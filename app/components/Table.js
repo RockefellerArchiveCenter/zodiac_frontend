@@ -53,48 +53,52 @@ export default function Table({ apiPath, columnsConfig, order }) {
   const columns = constructColumns(columnsConfig);
   const [error, setError] = useState("");
 
-  return error ? (
-    <Alert message={error} />
-  ) : (
-    <DataTable
-      columns={columns}
-      data={[]}
-      className="table table-striped"
-      options={{
-        processing: true,
-        paging: true,
-        serverSide: true,
-        ajax: {
-          url: apiUrl,
-          error: (jqXHR, textStatus, errorThrown) => {
-            if (jqXHR.status == 0) {
-              setError(
-                `Could not fetch data from ${apiUrl}. Network error, check connection.`,
-              );
-            } else {
-              setError(
-                `Could not fetch data from ${apiUrl}. ${jqXHR.status}: ${errorThrown}`,
-              );
-            }
-          },
-        },
-        searching: true,
-        order: order,
-        ordering: true,
-        lengthMenu: [10, 25, 50, 100],
-        language: {
-          emptyTable: "No data available",
-        },
-        layout: {
-          topEnd: {
-            search: {
-              text: "Search all fields and identifiers",
+  return (
+    <>
+      <div role="status">{error && <Alert message={error} />}</div>
+      {!error && (
+        <DataTable
+          columns={columns}
+          data={[]}
+          className="table table-striped"
+          options={{
+            processing: true,
+            paging: true,
+            serverSide: true,
+            ajax: {
+              url: apiUrl,
+              error: (jqXHR, textStatus, errorThrown) => {
+                if (jqXHR.status == 0) {
+                  setError(
+                    `Could not fetch data from ${apiUrl}. Network error, check connection.`,
+                  );
+                } else {
+                  setError(
+                    `Could not fetch data from ${apiUrl}. ${jqXHR.status}: ${errorThrown}`,
+                  );
+                }
+              },
             },
-          },
-        },
-      }}
-    >
-      <></>
-    </DataTable> // datatables.net-react requires a child element
+            searching: true,
+            order: order,
+            ordering: true,
+            lengthMenu: [10, 25, 50, 100],
+            language: {
+              emptyTable: "No data available",
+            },
+            layout: {
+              topEnd: {
+                search: {
+                  text: "Search all fields and identifiers",
+                },
+              },
+            },
+          }}
+        >
+          {/* datatables.net-react requires a child element */}
+          <></>
+        </DataTable>
+      )}
+    </>
   );
 }

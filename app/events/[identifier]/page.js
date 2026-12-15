@@ -16,9 +16,7 @@ export default async function EventDetail({ params }) {
     <div>
       <h1>Event Details</h1>
 
-      <div role="status">
-        <LocalStorageAlert />
-      </div>
+      <LocalStorageAlert />
 
       {eventData.error ? (
         <>

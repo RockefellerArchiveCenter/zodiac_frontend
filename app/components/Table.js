@@ -59,7 +59,6 @@ export default function Table({ apiPath, columnsConfig, order }) {
       {!error && (
         <DataTable
           columns={columns}
-          data={[]}
           className="table table-striped"
           options={{
             processing: true,

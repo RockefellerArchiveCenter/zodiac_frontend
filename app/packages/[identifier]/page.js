@@ -5,9 +5,13 @@ import OutcomeBadge from "@/components/OutcomeBadge";
 import SummaryList from "@/components/SummaryList";
 import Table from "@/components/Table";
 
-export const metadata = {
-  title: "Package Details - Zodiac",
-};
+export async function generateMetadata({ params }) {
+  const { identifier } = await params;
+  const packageData = await fetchData(`/packages/${identifier}`);
+  return {
+    title: `${packageData.error ? "Error" : packageData.title} - Package Details - Zodiac`,
+  };
+}
 
 export default async function PackageDetail({ params }) {
   const { identifier } = await params;

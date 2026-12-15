@@ -4,9 +4,15 @@ import LocalStorageAlert from "@/components/LocalStorageAlert";
 import OutcomeBadge from "@/components/OutcomeBadge";
 import SummaryList from "@/components/SummaryList";
 
-export const metadata = {
-  title: "Event Details - Zodiac",
-};
+export async function generateMetadata({ params }) {
+  const { identifier } = await params;
+  const eventData = await fetchData(`/events/${identifier}`);
+  return {
+    title: eventData.error
+      ? "Error - Event Details - Zodiac"
+      : `${eventData.package_title} - ${eventData.service} Event Details - Zodiac`,
+  };
+}
 
 export default async function EventDetail({ params }) {
   const { identifier } = await params;

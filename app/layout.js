@@ -17,9 +17,9 @@ export default function Template({ children }) {
       </head>
       <body>
         <div id="root">
-          <Link href="#main" className="skip-link">
+          <a href="#main" className="skip-link">
             Skip to main content
-          </Link>
+          </a>
           <header className="header header--blue">
             <div className="wrapper">
               <div className="container flex">

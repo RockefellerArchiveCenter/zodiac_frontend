@@ -6,7 +6,7 @@ import SummaryList from "@/components/SummaryList";
 
 export async function generateMetadata({ params }) {
   const { identifier } = await params;
-  const eventData = await fetchData(`/events/${identifier}`);
+  const eventData = await fetchData(`/events/${identifier}/`);
   return {
     title: eventData.error
       ? "Error - Event Details - Zodiac"
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
 
 export default async function EventDetail({ params }) {
   const { identifier } = await params;
-  const eventData = await fetchData(`/events/${identifier}`);
+  const eventData = await fetchData(`/events/${identifier}/`);
 
   return (
     <div>

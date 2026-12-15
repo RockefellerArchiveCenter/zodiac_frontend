@@ -7,7 +7,7 @@ import Table from "@/components/Table";
 
 export async function generateMetadata({ params }) {
   const { identifier } = await params;
-  const packageData = await fetchData(`/packages/${identifier}`);
+  const packageData = await fetchData(`/packages/${identifier}/`);
   return {
     title: `${packageData.error ? "Error" : packageData.title} - Package Details - Zodiac`,
   };
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
 
 export default async function PackageDetail({ params }) {
   const { identifier } = await params;
-  const packageData = await fetchData(`/packages/${identifier}`);
+  const packageData = await fetchData(`/packages/${identifier}/`);
   const error = packageData.error;
   const identifiers = packageData.identifiers || {};
 
@@ -62,7 +62,7 @@ export default async function PackageDetail({ params }) {
           <h2>Package Events</h2>
           <div className="mb-50">
             <Table
-              apiPath={`/packages/${identifier}/events`}
+              apiPath={`/packages/${identifier}/events/`}
               columnsConfig={columnsConfig}
               order={[[2, "desc"]]}
             />

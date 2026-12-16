@@ -16,7 +16,14 @@ const eslintConfig = [
     extends: ["next/core-web-vitals", "prettier"],
   }),
   eslintConfigPrettier,
-  eslintPluginPrettierRecommended
+  eslintPluginPrettierRecommended,
+  {
+    rules: {
+      // Site navigation uses <a> elements on purpose: a full page load
+      // resets focus for keyboard and screen reader users.
+      "@next/next/no-html-link-for-pages": "off",
+    },
+  },
 ];
 
 export default eslintConfig;

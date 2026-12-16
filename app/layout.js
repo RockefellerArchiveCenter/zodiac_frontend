@@ -1,6 +1,5 @@
 import "./css/globals.css";
 import "./css/table.css";
-import Link from "next/link";
 import MatomoTagManager from "./components/MatomoTagManager";
 
 export const metadata = {
@@ -17,16 +16,16 @@ export default function Template({ children }) {
       </head>
       <body>
         <div id="root">
-          <Link href="#main" className="skip-link">
+          <a href="#main" className="skip-link">
             Skip to main content
-          </Link>
+          </a>
           <header className="header header--blue">
             <div className="wrapper">
               <div className="container flex">
                 <div className="header__brand header__brand--text">
-                  <Link href="/" className="header__brand-title">
+                  <a href="/" className="header__brand-title">
                     Zodiac
-                  </Link>
+                  </a>
                   <div className="header__brand-subtitle">
                     Track packages and troubleshoot errors
                   </div>
@@ -34,12 +33,12 @@ export default function Template({ children }) {
                 <nav className="nav-right" aria-label="Main">
                   <div className="nav__list">
                     <div className="nav__item btn--navy">
-                      <Link className="nav__link" href="/errors">
+                      <a className="nav__link" href="/errors">
                         Package Errors
                         <span className="material-icon" aria-hidden="true">
                           arrow_right_alt
                         </span>
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 </nav>

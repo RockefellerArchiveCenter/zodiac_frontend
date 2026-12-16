@@ -26,8 +26,11 @@ const LocalStorageAlert = () => {
     }
   }, []);
 
-  if (!message) return null;
-  return <Alert message={message} color={color} icon={icon} />;
+  return (
+    <div role="status">
+      {message && <Alert message={message} color={color} icon={icon} />}
+    </div>
+  );
 };
 
 export default LocalStorageAlert;

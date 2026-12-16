@@ -30,7 +30,7 @@ export default async function Errors() {
     <div>
       <h1>Unresolved Package Errors</h1>
       <Table
-        apiPath="/packages?status=ERROR"
+        apiPath="/packages/?status=ERROR"
         columnsConfig={columnsConfig}
         order={[[4, "desc"]]}
       />

@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import PackageDetail from "../packages/[identifier]/page";
+import PackageDetail, { generateMetadata } from "../packages/[identifier]/page";
 import { fetchData } from "../lib/fetchData";
 
 jest.mock("../lib/fetchData"); // Mock the fetchData function
@@ -59,6 +59,12 @@ describe("Package Detail Page", () => {
       screen.getByText(mockPackageData.identifiers.archivematica_uuid),
     ).toBeInTheDocument();
     expect(screen.getByText("None")).toBeInTheDocument();
+
+    // Check if the package title is in the page title
+    const metadata = await generateMetadata({
+      params: { identifier: mockPackageData.identifier },
+    });
+    expect(metadata.title).toBe("Test Package - Package Details - Zodiac");
   });
 
   it("handles fetchData errors correctly", async () => {
@@ -75,5 +81,11 @@ describe("Package Detail Page", () => {
 
     // Check if alert with error message is rendered
     expect(screen.getByText("Test error message")).toBeInTheDocument();
+
+    // Check if the page title shows the error
+    const metadata = await generateMetadata({
+      params: { identifier: mockPackageData.identifier },
+    });
+    expect(metadata.title).toBe("Error - Package Details - Zodiac");
   });
 });

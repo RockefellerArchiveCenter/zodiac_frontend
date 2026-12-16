@@ -8,10 +8,9 @@ describe("LocalStorageAlert", () => {
     jest.clearAllMocks();
   });
 
-  it("renders nothing when there is no message in localStorage", () => {
+  it("renders an empty status region when there is no message in localStorage", () => {
     render(<LocalStorageAlert />);
-    const alert = screen.queryByRole("alert");
-    expect(alert).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 
   it("renders the Alert when message is in localStorage", () => {
@@ -27,6 +26,7 @@ describe("LocalStorageAlert", () => {
 
     const alert = screen.getByText(messageData.message);
     expect(alert).toBeInTheDocument();
+    expect(screen.getByRole("status")).toContainElement(alert);
     expect(alert.parentElement.parentElement.className).toBe(
       `alert alert--${messageData.color}`,
     );
@@ -56,8 +56,7 @@ describe("LocalStorageAlert", () => {
 
     render(<LocalStorageAlert />);
 
-    const alert = screen.queryByRole("alert");
-    expect(alert).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     expect(consoleErrorSpy).toHaveBeenCalled();
 
     consoleErrorSpy.mockRestore();

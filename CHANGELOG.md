@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.8](https://github.com/RockefellerArchiveCenter/zodiac_frontend/compare/v1.1.7...v1.1.8) (2026-12-16)
+
+
+### Bug Fixes
+
+* announce table errors and localStorage alerts correctly ([207f24a](https://github.com/RockefellerArchiveCenter/zodiac_frontend/commit/207f24a0d984ce20aa031903cc89375633a07ed7))
+* include the package, event, or error for unique page titles ([cb4497f](https://github.com/RockefellerArchiveCenter/zodiac_frontend/commit/cb4497f89ae00d651a93c1478526fc340794f034))
+* remove unnecessary extra data request for tables ([12d50ae](https://github.com/RockefellerArchiveCenter/zodiac_frontend/commit/12d50aeac2391f32057d28c3f0af9916f99f8aaa))
+* use consistent API paths with trailing slashes ([b26e35c](https://github.com/RockefellerArchiveCenter/zodiac_frontend/commit/b26e35c106d1b883fae712fce5c87b0185224a5a))
+* use plain anchor to enable skip link ([e033103](https://github.com/RockefellerArchiveCenter/zodiac_frontend/commit/e0331030dc692dae496d7b0460bffd3faa6b9198))
+* use plain anchors for site nav to follow expected keyboard focus patterns with new page load ([aa72b67](https://github.com/RockefellerArchiveCenter/zodiac_frontend/commit/aa72b679290961aee9bcfaed8b8bbea21ff58446))
+
 ## [1.1.7](https://github.com/RockefellerArchiveCenter/zodiac_frontend/compare/v1.1.6...v1.1.7) (2026-12-07)
 
 
